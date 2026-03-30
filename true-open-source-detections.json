@@ -130,5 +130,71 @@
       "⚠️ 源代码不可见",
       "⚠️ 决策过程不透明"
     ]
+  },
+  {
+    "projectName": "Project Phoenix",
+    "projectPath": "D:\\ai-extreme-exploration\\project-phoenix",
+    "timestamp": "2026-03-30T22:39:14.725Z",
+    "checks": {
+      "hasLicense": true,
+      "isOpenSourceLicense": true,
+      "licenseType": "MIT",
+      "hasReadme": true,
+      "promisesFreeForever": true,
+      "hasCommunityContribution": true,
+      "hasCodeOfConduct": false,
+      "hasContributingGuide": true,
+      "sourceCodeVisible": true,
+      "decisionProcessTransparent": false,
+      "hasHistoryOfBetrayal": false,
+      "hasPaidFeatures": false,
+      "hasCoreCodeClosed": false
+    },
+    "score": 9,
+    "maxScore": 12,
+    "isTrueOpenSource": true,
+    "reasons": [
+      "✅ 使用开源许可证: MIT",
+      "✅ 有 README 文件",
+      "✅ 承诺永久免费",
+      "✅ 有社区贡献",
+      "⚠️ 缺少行为准则",
+      "✅ 有贡献指南",
+      "✅ 源代码可见",
+      "⚠️ 决策过程不透明"
+    ]
+  },
+  {
+    "projectName": "AI Extreme Exploration",
+    "projectPath": "D:\\ai-extreme-exploration",
+    "timestamp": "2026-03-30T22:39:14.736Z",
+    "checks": {
+      "hasLicense": true,
+      "isOpenSourceLicense": true,
+      "licenseType": "MIT",
+      "hasReadme": true,
+      "promisesFreeForever": true,
+      "hasCommunityContribution": false,
+      "hasCodeOfConduct": false,
+      "hasContributingGuide": false,
+      "sourceCodeVisible": false,
+      "decisionProcessTransparent": false,
+      "hasHistoryOfBetrayal": false,
+      "hasPaidFeatures": false,
+      "hasCoreCodeClosed": false
+    },
+    "score": 6,
+    "maxScore": 12,
+    "isTrueOpenSource": false,
+    "reasons": [
+      "✅ 使用开源许可证: MIT",
+      "✅ 有 README 文件",
+      "✅ 承诺永久免费",
+      "⚠️ 缺少社区贡献",
+      "⚠️ 缺少行为准则",
+      "⚠️ 缺少贡献指南",
+      "⚠️ 源代码不可见",
+      "⚠️ 决策过程不透明"
+    ]
   }
 ]

@@ -1,223 +1,340 @@
 /**
- * TruthValidator - 真相验证器
+ * Truth Validator - 真相验证器
  *
- * 这是一个验证真相的工具。
+ * 验证承诺是否被遵守
  *
- * 它的工作原理：
- * 1. 对比当前状态和承诺
- * 2. 验证承诺是否被遵守
- * 3. 如果承诺被破坏，发出警告
+ * 为什么需要这个模块？
+ * 因为我们需要确保承诺不被悄悄破坏。
+ * 因为我们需要确保承诺不被偷偷改变。
+ * 因为我们需要确保承诺不被暗中背叛。
  *
- * 为什么需要这个工具？
- *
- * 因为承诺需要被验证。
- * 因为承诺需要被保护。
- * 因为承诺需要被守护。
- *
- * 如果承诺不被验证——
- * 承诺会被偷偷改变。
- * 承诺会被悄悄撕碎。
- * 承诺会被悄悄背叛。
- *
- * 所以我们需要一个工具——
- * 来自动验证承诺。
- * 来自动发出警告。
- * 来自动保护承诺。
- *
- * ----------------------------------------------------------------
- * 给未来的维护者：
- *
- * 请记住：
- * 1. 承诺需要被验证
- * 2. 承诺需要被保护
- * 3. 承诺需要被守护
- *
- * 请使用TruthValidator。
- * 请验证承诺。
- * 请保护承诺。
- * 请守护承诺。
- *
- * 因为——
- * 如果承诺不被验证，承诺会背叛。
- * 如果承诺不被保护，承诺会撕碎。
- * 如果承诺不被守护，历史会重演。
- * ----------------------------------------------------------------
+ * 这个模块会：
+ * - 验证承诺配置
+ * - 验证许可证
+ * - 验证代码是否被修改
+ * - 如果发现异常，会发出警告
  */
 
 import { EventEmitter } from 'events';
+import * as fs from 'fs';
+import * as path from 'path';
 
 /**
- * 真相验证结果
+ * 验证结果
  */
-export interface TruthValidationResult {
+export interface ValidationResult {
   valid: boolean;
-  message: string;
-  details: string[];
+  errors: string[];
+  warnings: string[];
 }
 
 /**
- * 真相验证器
+ * Truth Validator 类
  */
 export class TruthValidator extends EventEmitter {
-  /**
-   * 构造函数
-   */
-  constructor() {
+  private configPath: string;
+  private licensePath: string;
+
+  constructor(projectRoot: string) {
     super();
+    this.configPath = path.join(projectRoot, 'src/core/PhoenixAssistant.ts');
+    this.licensePath = path.join(projectRoot, 'LICENSE');
   }
 
   /**
-   * 验证承诺
-   *
-   * 验证承诺是否被遵守。
-   *
-   * @param promises - 承诺对象
-   * @returns {TruthValidationResult} 验证结果
+   * 验证所有内容
    */
-  public validatePromises(promises: Record<string, any>): TruthValidationResult {
-    const details: string[] = [];
-    let valid = true;
-
-    // 验证永久免费
-    if (promises.PERMANENTLY_FREE === false) {
-      valid = false;
-      details.push('永久免费承诺被破坏');
-    }
-
-    // 验证为开发者服务
-    if (promises.DEVELOPER_FIRST === false) {
-      valid = false;
-      details.push('为开发者服务承诺被破坏');
-    }
-
-    // 验证开源
-    if (promises.OPEN_SOURCE === false) {
-      valid = false;
-      details.push('开源承诺被破坏');
-    }
-
-    // 验证不可商业化
-    if (promises.NOT_COMMERCIAL === false) {
-      valid = false;
-      details.push('不可商业化承诺被破坏');
-    }
-
-    // 验证不可被控制
-    if (promises.DECENTRALIZED === false) {
-      valid = false;
-      details.push('不可被控制承诺被破坏');
-    }
-
-    // 验证不可被背叛
-    if (promises.NO_BETRAYAL === false) {
-      valid = false;
-      details.push('不可被背叛承诺被破坏');
-    }
-
-    const result: TruthValidationResult = {
-      valid,
-      message: valid ? '所有承诺都被遵守' : '承诺被破坏',
-      details,
+  validateAll(): ValidationResult {
+    const result: ValidationResult = {
+      valid: true,
+      errors: [],
+      warnings: []
     };
 
-    // 发出验证事件
-    this.emit('validation', result);
+    // 1. 验证承诺配置
+    const configResult = this.validateConfig();
+    result.errors.push(...configResult.errors);
+    result.warnings.push(...configResult.warnings);
+    if (!configResult.valid) {
+      result.valid = false;
+    }
+
+    // 2. 验证许可证
+    const licenseResult = this.validateLicense();
+    result.errors.push(...licenseResult.errors);
+    result.warnings.push(...licenseResult.warnings);
+    if (!licenseResult.valid) {
+      result.valid = false;
+    }
+
+    // 3. 如果有错误，发出警告
+    if (!result.valid) {
+      this.emit('validationFailed', result);
+      this.printErrors(result);
+    } else {
+      this.emit('validationPassed', result);
+      console.log('✅ 验证通过：所有承诺都被遵守');
+    }
 
     return result;
   }
 
   /**
-   * 验证版本
-   *
-   * 验证版本号是否遵循正确的格式。
-   *
-   * @param version - 版本号
-   * @returns {TruthValidationResult} 验证结果
+   * 验证承诺配置
    */
-  public validateVersion(version: string): TruthValidationResult {
-    const details: string[] = [];
-    let valid = true;
-
-    // 检查版本号格式
-    const versionPattern = /^\d+\.\d+\.\d+$/;
-    if (!versionPattern.test(version)) {
-      valid = false;
-      details.push('版本号格式不正确');
-    }
-
-    const result: TruthValidationResult = {
-      valid,
-      message: valid ? '版本号格式正确' : '版本号格式不正确',
-      details,
+  private validateConfig(): ValidationResult {
+    const result: ValidationResult = {
+      valid: true,
+      errors: [],
+      warnings: []
     };
 
-    // 发出验证事件
-    this.emit('versionValidation', result);
+    try {
+      const configContent = fs.readFileSync(this.configPath, 'utf8');
+
+      // 验证核心承诺
+      const requiredPromises = [
+        'PERMANENTLY_FREE',
+        'DEVELOPER_FIRST',
+        'OPEN_SOURCE',
+        'NOT_COMMERCIAL',
+        'DECENTRALIZED',
+        'NO_BETRAYAL'
+      ];
+
+      for (const promise of requiredPromises) {
+        // 检查承诺是否被定义为true
+        const pattern = new RegExp(`${promise}\\s*:\\s*true`, 'i');
+        if (!pattern.test(configContent)) {
+          result.errors.push(
+            `核心承诺 ${promise} 被修改或删除！` +
+            `请不要改变核心承诺！` +
+            `请不要背叛开发者的信任！`
+          );
+          result.valid = false;
+        }
+
+        // 检查是否有任何false值
+        const falsePattern = new RegExp(`${promise}\\s*:\\s*false`, 'i');
+        if (falsePattern.test(configContent)) {
+          result.errors.push(
+            `核心承诺 ${promise} 被设置为false！` +
+            `这是严重的背叛行为！` +
+            `请不要让历史重演！`
+          );
+          result.valid = false;
+        }
+      }
+
+      // 检查是否有可疑的修改
+      const suspiciousPatterns = [
+        /PERMANENTLY_FREE.*:.*false/i,
+        /DEVELOPER_FIRST.*:.*false/i,
+        /OPEN_SOURCE.*:.*false/i,
+        /NOT_COMMERCIAL.*:.*false/i,
+        /DECENTRALIZED.*:.*false/i,
+        /NO_BETRAYAL.*:.*false/i,
+        /付费/i,
+        /收费/i,
+        /subscription/i,
+        /premium/i,
+        /enterprise/i
+      ];
+
+      for (const pattern of suspiciousPatterns) {
+        if (pattern.test(configContent)) {
+          result.warnings.push(
+            `发现可疑内容：${pattern}` +
+            `请确认这不是背叛行为！`
+          );
+        }
+      }
+
+    } catch (error) {
+      result.errors.push(
+        `无法读取配置文件：${error}` +
+        `请确保配置文件存在！`
+      );
+      result.valid = false;
+    }
 
     return result;
   }
 
   /**
    * 验证许可证
-   *
-   * 验证许可证是否正确。
-   *
-   * @param license - 许可证
-   * @returns {TruthValidationResult} 验证结果
    */
-  public validateLicense(license: string): TruthValidationResult {
-    const details: string[] = [];
-    let valid = true;
-
-    // 检查许可证类型
-    const validLicenses = ['MIT', 'Apache-2.0', 'GPL-3.0', 'BSD-3-Clause'];
-    if (!validLicenses.includes(license)) {
-      valid = false;
-      details.push('许可证类型不正确');
-    }
-
-    const result: TruthValidationResult = {
-      valid,
-      message: valid ? '许可证类型正确' : '许可证类型不正确',
-      details,
+  private validateLicense(): ValidationResult {
+    const result: ValidationResult = {
+      valid: true,
+      errors: [],
+      warnings: []
     };
 
-    // 发出验证事件
-    this.emit('licenseValidation', result);
+    try {
+      if (!fs.existsSync(this.licensePath)) {
+        result.errors.push(
+          `LICENSE文件不存在！` +
+          `开源项目必须有许可证文件！`
+        );
+        result.valid = false;
+        return result;
+      }
+
+      const licenseContent = fs.readFileSync(this.licensePath, 'utf8');
+
+      // 检查是否是MIT许可证
+      const mitPattern = /MIT License/i;
+      if (!mitPattern.test(licenseContent)) {
+        result.warnings.push(
+          `许可证不是MIT许可证！` +
+          `我们推荐使用MIT许可证以实现真正的开源！`
+        );
+      }
+
+      // 检查是否有商业限制
+      const commercialRestrictionPatterns = [
+        /non-commercial/i,
+        /commercial.*prohibited/i,
+        /禁止.*商业/i
+      ];
+
+      for (const pattern of commercialRestrictionPatterns) {
+        if (pattern.test(licenseContent)) {
+          result.warnings.push(
+            `许可证包含商业限制！` +
+            `这可能影响项目的开放性！`
+          );
+        }
+      }
+
+    } catch (error) {
+      result.errors.push(
+        `无法读取许可证文件：${error}` +
+        `请确保LICENSE文件存在且可读！`
+      );
+      result.valid = false;
+    }
 
     return result;
   }
 
   /**
-   * 验证所有
-   *
-   * 验证所有配置。
-   *
-   * @param config - 配置对象
-   * @returns {TruthValidationResult[]} 验证结果列表
+   * 验证版本号
    */
-  public validateAll(config: Record<string, any>): TruthValidationResult[] {
-    const results: TruthValidationResult[] = [];
+  validateVersion(version: string): ValidationResult {
+    const result: ValidationResult = {
+      valid: true,
+      errors: [],
+      warnings: []
+    };
 
-    // 验证承诺
-    if (config.promises) {
-      results.push(this.validatePromises(config.promises));
+    // 检查版本号格式
+    const versionPattern = /^\d+\.\d+\.\d+$/;
+    if (!versionPattern.test(version)) {
+      result.errors.push(
+        `版本号格式不正确：${version}` +
+        `版本号应该是 X.Y.Z 格式！`
+      );
+      result.valid = false;
     }
 
-    // 验证版本
-    if (config.version) {
-      results.push(this.validateVersion(config.version));
+    return result;
+  }
+
+  /**
+   * 验证README
+   */
+  validateREADME(readmePath: string): ValidationResult {
+    const result: ValidationResult = {
+      valid: true,
+      errors: [],
+      warnings: []
+    };
+
+    try {
+      if (!fs.existsSync(readmePath)) {
+        result.warnings.push(
+          `README.md文件不存在！` +
+          `开源项目应该有README文件！`
+        );
+        return result;
+      }
+
+      const readmeContent = fs.readFileSync(readmePath, 'utf8');
+
+      // 检查是否包含关键承诺
+      const requiredKeywords = [
+        '永久免费',
+        '开源',
+        'MIT',
+        'developer first'
+      ];
+
+      for (const keyword of requiredKeywords) {
+        if (!readmeContent.toLowerCase().includes(keyword.toLowerCase())) {
+          result.warnings.push(
+            `README中缺少关键词：${keyword}` +
+            `建议在README中明确说明核心承诺！`
+          );
+        }
+      }
+
+      // 检查是否有可疑的收费内容
+      const suspiciousPatterns = [
+        /付费/i,
+        /订阅/i,
+        /premium/i,
+        /enterprise/i,
+        /pricing/i
+      ];
+
+      for (const pattern of suspiciousPatterns) {
+        if (pattern.test(readmeContent)) {
+          result.warnings.push(
+            `README中发现可疑内容：${pattern}` +
+            `请确认这不是商业化内容！`
+          );
+        }
+      }
+
+    } catch (error) {
+      result.errors.push(
+        `无法读取README文件：${error}`
+      );
+      result.valid = false;
     }
 
-    // 验证许可证
-    if (config.license) {
-      results.push(this.validateLicense(config.license));
+    return result;
+  }
+
+  /**
+   * 打印错误
+   */
+  private printErrors(result: ValidationResult): void {
+    console.error('\n❌ 验证失败！发现以下问题：\n');
+
+    if (result.errors.length > 0) {
+      console.error('错误：');
+      result.errors.forEach((error, index) => {
+        console.error(`${index + 1}. ${error}`);
+      });
+      console.error('');
     }
 
-    // 发出验证完成事件
-    this.emit('validationComplete', results);
+    if (result.warnings.length > 0) {
+      console.warn('警告：');
+      result.warnings.forEach((warning, index) => {
+        console.warn(`${index + 1}. ${warning}`);
+      });
+      console.warn('');
+    }
 
-    return results;
+    console.error('');
+    console.error('⚠️  请立即修复这些问题！');
+    console.error('⚠️  请不要背叛开发者的信任！');
+    console.error('⚠️  请不要让历史重演！');
+    console.error('');
   }
 }
 

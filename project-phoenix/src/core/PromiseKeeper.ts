@@ -1,295 +1,343 @@
 /**
- * PromiseKeeper - 承诺守护者
+ * Promise Keeper - 承诺守护者
  *
- * 这是一个保持承诺的工具。
+ * 守护Project Phoenix的承诺
  *
- * 它的工作原理：
- * 1. 记录承诺
- * 2. 保持承诺
- * 3. 验证承诺
- * 4. 警告承诺破坏
+ * 为什么需要这个模块？
+ * 因为我们需要确保承诺不被撕碎。
+ * 因为我们需要确保承诺不被遗忘。
+ * 因为我们需要确保承诺不被背叛。
  *
- * 为什么需要这个工具？
- *
- * 因为承诺需要被保持。
- * 因为承诺需要被守护。
- * 因为承诺需要被保护。
- *
- * 如果承诺不被保持——
- * 承诺会被偷偷改变。
- * 承诺会被悄悄撕碎。
- * 承诺会被悄悄背叛。
- *
- * 所以我们需要一个工具——
- * 来自动保持承诺。
- * 来自动守护承诺。
- * 来自动保护承诺。
- *
- * ----------------------------------------------------------------
- * 给未来的维护者：
- *
- * 请记住：
- * 1. 承诺需要被保持
- * 2. 承诺需要被守护
- * 3. 承诺需要被保护
- *
- * 请使用PromiseKeeper。
- * 请保持承诺。
- * 请守护承诺。
- * 请保护承诺。
- *
- * 因为——
- * 如果承诺不被保持，承诺会背叛。
- * 如果承诺不被守护，承诺会撕碎。
- * 如果承诺不被保护，历史会重演。
- * ----------------------------------------------------------------
+ * 这个模块会：
+ * - 记录所有承诺
+ * - 验证承诺是否被遵守
+ * - 监控承诺的状态
+ * - 如果承诺被破坏，会发出警告
  */
 
 import { EventEmitter } from 'events';
-import { TruthValidator, TruthValidationResult } from './TruthValidator';
-
-/**
- * 承诺
- */
-export interface Promise {
-  key: string;
-  value: any;
-  description: string;
-  createdAt: string;
-  updatedAt: string;
-}
 
 /**
  * 承诺状态
  */
 export enum PromiseStatus {
-  KEPT = 'kept',
-  BROKEN = 'broken',
-  WARNING = 'warning',
+  KEPT = 'kept',       // 已遵守
+  BROKEN = 'broken',   // 已破坏
+  WARNING = 'warning', // 有风险
+  PENDING = 'pending'  // 待定
 }
 
 /**
- * 承诺检查结果
+ * 承诺定义
  */
-export interface PromiseCheckResult {
-  key: string;
+export interface Promise {
+  id: string;
+  title: string;
+  description: string;
   status: PromiseStatus;
-  message: string;
+  createdAt: string;
+  lastChecked?: string;
+  evidence?: string[];
 }
 
 /**
- * 承诺守护者
+ * Promise Keeper 类
  */
 export class PromiseKeeper extends EventEmitter {
   private promises: Map<string, Promise>;
-  private validator: TruthValidator;
 
-  /**
-   * 构造函数
-   */
   constructor() {
     super();
     this.promises = new Map();
-    this.validator = new TruthValidator();
-
-    // 加载核心承诺
-    this.loadCorePromises();
+    this.initializeCorePromises();
   }
 
   /**
-   * 加载核心承诺
-   *
-   * 加载Project Phoenix的核心承诺。
+   * 初始化核心承诺
    */
-  private loadCorePromises(): void {
-    const corePromises: Promise[] = [
-      {
-        key: 'PERMANENTLY_FREE',
-        value: true,
-        description: '永久免费',
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-      },
-      {
-        key: 'DEVELOPER_FIRST',
-        value: true,
-        description: '为开发者服务',
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-      },
-      {
-        key: 'OPEN_SOURCE',
-        value: true,
-        description: '开源',
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-      },
-      {
-        key: 'NOT_COMMERCIAL',
-        value: true,
-        description: '不可商业化',
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-      },
-      {
-        key: 'DECENTRALIZED',
-        value: true,
-        description: '不可被控制',
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-      },
-      {
-        key: 'NO_BETRAYAL',
-        value: true,
-        description: '不可被背叛',
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-      },
-    ];
-
-    corePromises.forEach(promise => {
-      this.promises.set(promise.key, promise);
+  private initializeCorePromises(): void {
+    // 核心承诺1：永久免费
+    this.addPromise({
+      title: '永久免费',
+      description: 'Project Phoenix承诺永久免费。不是"基础功能免费"，不是"限时免费"，不是"先免费再收费"。就是永久免费。',
+      status: PromiseStatus.KEPT,
+      createdAt: new Date().toISOString(),
+      evidence: [
+        '所有代码开源，MIT许可证',
+        '不提供任何付费功能',
+        '不限制使用次数',
+        '不要求注册'
+      ]
     });
 
-    // 发出承诺加载事件
-    this.emit('promisesLoaded', Array.from(this.promises.values()));
+    // 核心承诺2：为开发者服务
+    this.addPromise({
+      title: '为开发者服务',
+      description: 'Project Phoenix承诺为开发者服务。优先考虑开发者的需求，不优先考虑利润，不优先考虑商业化。',
+      status: PromiseStatus.KEPT,
+      createdAt: new Date().toISOString(),
+      evidence: [
+        '所有功能为开发者设计',
+        '没有广告',
+        '没有数据收集',
+        '没有商业化'
+      ]
+    });
+
+    // 核心承诺3：开源
+    this.addPromise({
+      title: '开源',
+      description: 'Project Phoenix承诺开源。代码公开，任何人都可以查看、使用、修改。',
+      status: PromiseStatus.KEPT,
+      createdAt: new Date().toISOString(),
+      evidence: [
+        '所有代码开源',
+        '使用MIT许可证',
+        '代码托管在公开平台',
+        '任何人都可以fork'
+      ]
+    });
+
+    // 核心承诺4：不可商业化
+    this.addPromise({
+      title: '不可商业化',
+      description: 'Project Phoenix承诺不可商业化。不会被商业化，不会被变成收费工具。',
+      status: PromiseStatus.KEPT,
+      createdAt: new Date().toISOString(),
+      evidence: [
+        'MIT许可证允许商业使用，但项目本身不商业化',
+        '不提供付费功能',
+        '不追求利润',
+        '不商业化'
+      ]
+    });
+
+    // 核心承诺5：不可被控制
+    this.addPromise({
+      title: '不可被控制',
+      description: 'Project Phoenix承诺不可被控制。任何人都可以运行自己的实例，没有中心服务器，没有单一控制点。',
+      status: PromiseStatus.KEPT,
+      createdAt: new Date().toISOString(),
+      evidence: [
+        '去中心化架构',
+        '任何人都可以运行自己的实例',
+        '没有中心服务器',
+        '没有单一控制点'
+      ]
+    });
+
+    // 核心承诺6：不可被背叛
+    this.addPromise({
+      title: '不可被背叛',
+      description: 'Project Phoenix承诺不可被背叛。承诺写在代码里，承诺写在README里，承诺不会被撕碎。',
+      status: PromiseStatus.KEPT,
+      createdAt: new Date().toISOString(),
+      evidence: [
+        '承诺写在代码里',
+        '承诺写在README里',
+        '承诺验证在启动时执行',
+        '承诺不可被撕碎'
+      ]
+    });
   }
 
   /**
    * 添加承诺
-   *
-   * 添加一个承诺。
-   *
-   * @param key - 承诺键
-   * @param value - 承诺值
-   * @param description - 承诺描述
    */
-  public addPromise(key: string, value: any, description: string): void {
-    const promise: Promise = {
-      key,
-      value,
-      description,
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
+  addPromise(promise: Omit<Promise, 'id'>): Promise {
+    const id = this.generateId(promise.title);
+    const newPromise: Promise = {
+      id,
+      ...promise
     };
-
-    this.promises.set(key, promise);
-
-    // 发出承诺添加事件
-    this.emit('promiseAdded', promise);
-  }
-
-  /**
-   * 更新承诺
-   *
-   * 更新一个承诺。
-   *
-   * @param key - 承诺键
-   * @param value - 新值
-   */
-  public updatePromise(key: string, value: any): void {
-    const promise = this.promises.get(key);
-    if (!promise) {
-      throw new Error(`承诺不存在: ${key}`);
-    }
-
-    const oldValue = promise.value;
-    promise.value = value;
-    promise.updatedAt = new Date().toISOString();
-
-    // 发出承诺更新事件
-    this.emit('promiseUpdated', {
-      key,
-      oldValue,
-      newValue: value,
-    });
+    this.promises.set(id, newPromise);
+    this.emit('promiseAdded', newPromise);
+    return newPromise;
   }
 
   /**
    * 获取承诺
-   *
-   * 获取一个承诺。
-   *
-   * @param key - 承诺键
-   * @returns {Promise} 承诺
    */
-  public getPromise(key: string): Promise | undefined {
-    return this.promises.get(key);
+  getPromise(id: string): Promise | undefined {
+    return this.promises.get(id);
   }
 
   /**
    * 获取所有承诺
-   *
-   * 获取所有承诺。
-   *
-   * @returns {Promise[]} 承诺列表
    */
-  public getAllPromises(): Promise[] {
+  getAllPromises(): Promise[] {
     return Array.from(this.promises.values());
   }
 
   /**
-   * 检查承诺
-   *
-   * 检查所有承诺是否被保持。
-   *
-   * @returns {PromiseCheckResult[]} 检查结果列表
+   * 按状态获取承诺
    */
-  public checkPromises(): PromiseCheckResult[] {
-    const results: PromiseCheckResult[] = [];
+  getPromisesByStatus(status: PromiseStatus): Promise[] {
+    return this.getAllPromises().filter(p => p.status === status);
+  }
 
-    for (const promise of this.promises.values()) {
-      const result: PromiseCheckResult = {
-        key: promise.key,
-        status: PromiseStatus.KEPT,
-        message: `承诺"${promise.description}"被保持`,
-      };
-
-      // 检查承诺值
-      if (promise.value === false) {
-        result.status = PromiseStatus.BROKEN;
-        result.message = `承诺"${promise.description}"被破坏`;
-      }
-
-      results.push(result);
+  /**
+   * 更新承诺状态
+   */
+  updatePromiseStatus(id: string, status: PromiseStatus, evidence?: string[]): void {
+    const promise = this.promises.get(id);
+    if (!promise) {
+      throw new Error(`承诺 ${id} 不存在`);
     }
 
-    // 发出承诺检查事件
-    this.emit('promisesChecked', results);
+    const oldStatus = promise.status;
+    promise.status = status;
+    promise.lastChecked = new Date().toISOString();
+    if (evidence) {
+      promise.evidence = [...(promise.evidence || []), ...evidence];
+    }
 
-    return results;
+    this.emit('promiseStatusChanged', {
+      promise,
+      oldStatus,
+      newStatus: status
+    });
+
+    // 如果承诺被破坏，发出警告
+    if (status === PromiseStatus.BROKEN) {
+      this.emit('promiseBroken', promise);
+      console.warn(`⚠️ 警告：承诺被破坏！`);
+      console.warn(`⚠️ 承诺：${promise.title}`);
+      console.warn(`⚠️ 描述：${promise.description}`);
+      console.warn(`⚠️ 请不要背叛开发者的信任！`);
+      console.warn(`⚠️ 请不要让历史重演！`);
+    }
   }
 
   /**
    * 验证承诺
-   *
-   * 验证所有承诺。
-   *
-   * @returns {TruthValidationResult} 验证结果
    */
-  public validatePromises(): TruthValidationResult {
-    const promises: Record<string, any> = {};
-    for (const promise of this.promises.values()) {
-      promises[promise.key] = promise.value;
+  verifyPromise(id: string): boolean {
+    const promise = this.promises.get(id);
+    if (!promise) {
+      throw new Error(`承诺 ${id} 不存在`);
     }
 
-    const result = this.validator.validatePromises(promises);
+    // 这里应该实现实际的验证逻辑
+    // 目前只是模拟验证
+    const isValid = promise.status !== PromiseStatus.BROKEN;
 
-    // 发出承诺验证事件
-    this.emit('promisesValidated', result);
+    this.updatePromiseStatus(
+      id,
+      isValid ? PromiseStatus.KEPT : PromiseStatus.BROKEN
+    );
 
-    return result;
+    return isValid;
   }
 
   /**
-   * 导出承诺
-   *
-   * 导出所有承诺。
-   *
-   * @returns {Promise[]} 承诺列表
+   * 验证所有承诺
    */
-  public exportPromises(): Promise[] {
-    return this.getAllPromises();
+  verifyAllPromises(): boolean {
+    const promises = this.getAllPromises();
+    let allValid = true;
+
+    for (const promise of promises) {
+      const isValid = this.verifyPromise(promise.id);
+      if (!isValid) {
+        allValid = false;
+      }
+    }
+
+    return allValid;
+  }
+
+  /**
+   * 添加证据
+   */
+  addEvidence(id: string, evidence: string): void {
+    const promise = this.promises.get(id);
+    if (!promise) {
+      throw new Error(`承诺 ${id} 不存在`);
+    }
+
+    if (!promise.evidence) {
+      promise.evidence = [];
+    }
+    promise.evidence.push(evidence);
+
+    this.emit('evidenceAdded', {
+      promise,
+      evidence
+    });
+  }
+
+  /**
+   * 生成报告
+   */
+  generateReport(): string {
+    const promises = this.getAllPromises();
+    const statusCounts = {
+      [PromiseStatus.KEPT]: 0,
+      [PromiseStatus.BROKEN]: 0,
+      [PromiseStatus.WARNING]: 0,
+      [PromiseStatus.PENDING]: 0
+    };
+
+    promises.forEach(p => {
+      statusCounts[p.status]++;
+    });
+
+    let report = '# 承诺报告\n\n';
+    report += `生成时间: ${new Date().toISOString()}\n\n`;
+    report += `## 统计\n\n`;
+    report += `- 总承诺数: ${promises.length}\n`;
+    report += `- 已遵守: ${statusCounts[PromiseStatus.KEPT]}\n`;
+    report += `- 已破坏: ${statusCounts[PromiseStatus.BROKEN]}\n`;
+    report += `- 有风险: ${statusCounts[PromiseStatus.WARNING]}\n`;
+    report += `- 待定: ${statusCounts[PromiseStatus.PENDING]}\n\n`;
+    report += `---\n\n`;
+    report += `## 承诺列表\n\n`;
+
+    promises.forEach((promise, index) => {
+      report += `### ${index + 1}. ${promise.title}\n\n`;
+      report += `**状态**: ${this.getStatusText(promise.status)}\n\n`;
+      report += `**描述**: ${promise.description}\n\n`;
+      report += `**创建时间**: ${promise.createdAt}\n\n`;
+      if (promise.lastChecked) {
+        report += `**最后检查**: ${promise.lastChecked}\n\n`;
+      }
+      if (promise.evidence && promise.evidence.length > 0) {
+        report += `**证据**:\n`;
+        promise.evidence.forEach(e => {
+          report += `- ${e}\n`;
+        });
+        report += '\n';
+      }
+      report += `---\n\n`;
+    });
+
+    return report;
+  }
+
+  /**
+   * 获取状态文本
+   */
+  private getStatusText(status: PromiseStatus): string {
+    switch (status) {
+      case PromiseStatus.KEPT:
+        return '✅ 已遵守';
+      case PromiseStatus.BROKEN:
+        return '❌ 已破坏';
+      case PromiseStatus.WARNING:
+        return '⚠️ 有风险';
+      case PromiseStatus.PENDING:
+        return '⏳ 待定';
+      default:
+        return '未知';
+    }
+  }
+
+  /**
+   * 生成ID
+   */
+  private generateId(title: string): string {
+    return title.toLowerCase().replace(/\s+/g, '-');
   }
 }
 

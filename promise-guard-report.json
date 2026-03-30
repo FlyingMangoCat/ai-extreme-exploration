@@ -1,0 +1,54 @@
+{
+  "timestamp": "2026-03-30T22:39:14.391Z",
+  "projectPath": ".",
+  "promises": {
+    "permanentlyFree": {
+      "type": "永久免费",
+      "occurrences": [
+        {
+          "text": "永久免费",
+          "source": "README.md"
+        },
+        {
+          "text": "永久免费",
+          "source": "README.md"
+        },
+        {
+          "text": "永久免费",
+          "source": "README.md"
+        },
+        {
+          "text": "永久免费",
+          "source": "README.md"
+        },
+        {
+          "text": "永久免费",
+          "source": "README.md"
+        },
+        {
+          "text": "永久免费",
+          "source": "README.md"
+        }
+      ]
+    },
+    "openSource": {
+      "type": "开源",
+      "occurrences": [
+        {
+          "text": "开源",
+          "source": "README.md"
+        }
+      ]
+    },
+    "developerFirst": {
+      "type": "为开发者服务",
+      "occurrences": [
+        {
+          "text": "为开发者服务",
+          "source": "README.md"
+        }
+      ]
+    }
+  },
+  "historyCount": 1
+}
