@@ -1,0 +1,79 @@
+{
+  "file": "D:\\ai-extreme-exploration\\speech-output.txt",
+  "keyInfo": {
+    "urls": [
+      {
+        "url": "https://github.com/example/project",
+        "index": 89
+      },
+      {
+        "url": "https://example.com/docs",
+        "index": 124
+      }
+    ],
+    "emails": [
+      {
+        "email": "contact@example.com",
+        "index": 171
+      }
+    ],
+    "phoneNumbers": [],
+    "dates": [
+      {
+        "date": "38-1234",
+        "index": 195
+      }
+    ]
+  },
+  "keywords": [
+    {
+      "word": "com",
+      "count": 3
+    },
+    {
+      "word": "example",
+      "count": 3
+    },
+    {
+      "word": "模块化设计很重要",
+      "count": 2
+    },
+    {
+      "word": "https",
+      "count": 2
+    },
+    {
+      "word": "今天的会议记录如下",
+      "count": 1
+    },
+    {
+      "word": "第一点",
+      "count": 1
+    },
+    {
+      "word": "我们需要讨论新的项目计划",
+      "count": 1
+    },
+    {
+      "word": "demo",
+      "count": 1
+    },
+    {
+      "word": "workflow",
+      "count": 1
+    },
+    {
+      "word": "项目",
+      "count": 1
+    }
+  ],
+  "summary": "，今天的会议记录如下：\n第一点，我们需要讨论新的项目计划。，demo-workflow项目。，关于技术架构，我们，可以使用模块化设计。模块化设计很重要。\n关于链接资源，请查看：\nhttps://github。com/example/project\nhttps://example。com/docs\n另外，模块化设计很重要。\n联系方式：\n邮箱：contact@example。",
+  "structure": {
+    "totalCharacters": 214,
+    "totalWords": 10,
+    "totalLines": 9,
+    "totalParagraphs": 1,
+    "averageWordsPerLine": "1.11",
+    "emptyLines": 0
+  }
+}
