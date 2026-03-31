@@ -1,0 +1,43 @@
+{
+  "workflowName": "demo-workflow",
+  "workflowVersion": "1.0.0",
+  "executionTime": "2026-03-31T11:30:38.872Z",
+  "totalTasks": 2,
+  "successfulTasks": 2,
+  "failedTasks": 0,
+  "tasks": [
+    {
+      "taskId": "clean-speech",
+      "taskName": "清理语音输入",
+      "success": true,
+      "result": {
+        "success": true,
+        "inputFile": "D:\\ai-extreme-exploration\\speech-input.txt",
+        "outputFile": "D:\\ai-extreme-exploration\\speech-output.txt",
+        "originalLength": 324,
+        "cleanedLength": 214,
+        "reducedBy": "33.95%"
+      }
+    },
+    {
+      "taskId": "extract-info",
+      "taskName": "提取信息",
+      "success": true,
+      "result": {
+        "success": true,
+        "inputFile": "D:\\ai-extreme-exploration\\speech-output.txt",
+        "outputFile": "D:\\ai-extreme-exploration\\info-report.json",
+        "urlsFound": 2,
+        "emailsFound": 1,
+        "phoneNumbersFound": 0,
+        "datesFound": 1,
+        "keywordsFound": 10
+      }
+    }
+  ],
+  "workflow": {
+    "parallel": false,
+    "retryOnFailure": true,
+    "maxRetries": 3
+  }
+}

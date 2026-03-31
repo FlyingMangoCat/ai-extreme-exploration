@@ -1,0 +1,54 @@
+{
+  "name": "demo-workflow",
+  "version": "1.0.0",
+  "description": "demo-workflow 工作流配置",
+  "tasks": [
+    {
+      "id": "clean-speech",
+      "name": "清理语音输入",
+      "type": "speech-cleaner",
+      "enabled": true,
+      "input": "speech-input.txt",
+      "output": "speech-output.txt",
+      "options": {
+        "removeFillers": true,
+        "cleanLinkDuplicates": true,
+        "removeSentenceDuplicates": true,
+        "removeParagraphDuplicates": true
+      }
+    },
+    {
+      "id": "organize-files",
+      "name": "整理文件",
+      "type": "file-organizer",
+      "enabled": false,
+      "input": "./",
+      "options": {
+        "byType": true,
+        "byDate": false,
+        "dryRun": false
+      }
+    },
+    {
+      "id": "extract-info",
+      "name": "提取信息",
+      "type": "info-extractor",
+      "enabled": true,
+      "input": "speech-output.txt",
+      "output": "info-report.json",
+      "options": {
+        "extractURLs": true,
+        "extractEmails": true,
+        "extractPhoneNumbers": true,
+        "extractDates": true,
+        "generateKeywords": true,
+        "generateSummary": true
+      }
+    }
+  ],
+  "workflow": {
+    "parallel": false,
+    "retryOnFailure": true,
+    "maxRetries": 3
+  }
+}
