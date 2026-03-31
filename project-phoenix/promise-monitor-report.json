@@ -1,0 +1,41 @@
+{
+  "timestamp": "2026-03-31T12:16:33.750Z",
+  "results": {
+    "corePromises": {
+      "valid": true,
+      "issues": [],
+      "promises": {
+        "PERMANENTLY_FREE": {
+          "valid": true,
+          "issues": [],
+          "value": "true"
+        },
+        "OPEN_SOURCE": {
+          "valid": true,
+          "issues": [],
+          "value": "true"
+        },
+        "DEVELOPER_FIRST": {
+          "valid": true,
+          "issues": [],
+          "value": "true"
+        },
+        "NO_BETRAYAL": {
+          "valid": true,
+          "issues": [],
+          "value": "true"
+        }
+      }
+    },
+    "license": {
+      "valid": true,
+      "issues": [],
+      "licenseType": "MIT"
+    },
+    "readme": {
+      "valid": true,
+      "issues": [],
+      "hasPromises": true
+    }
+  }
+}

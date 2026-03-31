@@ -1,0 +1,27 @@
+{
+  "model": {
+    "type": "simple",
+    "name": "my-assistant",
+    "version": "1.0.0"
+  },
+  "training": {
+    "epochs": 10,
+    "batchSize": 32,
+    "learningRate": 0.001,
+    "validationSplit": 0.2
+  },
+  "data": {
+    "source": "data/training-data.json",
+    "format": "json"
+  },
+  "output": {
+    "directory": "models",
+    "format": "json"
+  },
+  "promises": {
+    "permanentlyFree": true,
+    "openSource": true,
+    "developerFirst": true,
+    "noBetrayal": true
+  }
+}
