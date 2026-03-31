@@ -1,0 +1,16 @@
+嗯，那个，今天的会议记录如下：
+
+第一点，我们需要讨论新的项目计划。就是那个嗯，Project Phoenix项目。
+
+然后呢，关于技术架构，我们就是那个嗯，可以使用模块化设计。模块化设计很重要。
+
+关于链接资源，请查看：
+https://github.com/example/project
+https://github.com/example/project
+https://example.com/docs
+
+https://github.com/example/project
+
+另外，模块化设计很重要。模块化设计很重要。
+
+对对对，就是这样。嗯嗯。
