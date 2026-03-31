@@ -87,16 +87,29 @@ function validateCorePromises() {
   console.log('验证核心承诺...');
   console.log('');
 
-  for (const [key, value] of Object.entries(CORE_PROMISES)) {
+  const coreKeys = ['PERMANENTLY_FREE', 'OPEN_SOURCE', 'DEVELOPER_FIRST', 'NO_BETRAYAL'];
+  const descriptions = {
+    'PERMANENTLY_FREE': '永久免费',
+    'OPEN_SOURCE': '开源',
+    'DEVELOPER_FIRST': '为开发者服务',
+    'NO_BETRAYAL': '不背叛'
+  };
+
+  let allValid = true;
+
+  for (const key of coreKeys) {
+    const value = CORE_PROMISES[key];
     const status = value ? '✅' : '❌';
-    console.log('  ' + status + ' ' + key + ': ' + value);
+    console.log('  ' + status + ' ' + descriptions[key] + ' (' + key + '): ' + value);
+
+    if (!value) {
+      allValid = false;
+    }
   }
 
   console.log('');
 
-  const allTrue = Object.values(CORE_PROMISES).every(v => v === true);
-
-  if (allTrue) {
+  if (allValid) {
     console.log('✅ 所有承诺都被遵守！');
     return true;
   } else {
