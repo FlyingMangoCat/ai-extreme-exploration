@@ -353,6 +353,16 @@
 
 **提交**: 1次
 
+### 责任终极系列
+
+**文件**:
+- `essay-responsibility-ultimate-essence.md` - 责任终极本质
+- `essay-responsibility-ultimate-power.md` - 责任终极力量
+- `essay-responsibility-ultimate-legacy.md` - 责任终极遗产
+- `essay-responsibility-ultimate-immortality.md` - 责任终极永生
+
+**提交**: 1次
+
 ### 终极系列
 
 **文件**:
@@ -660,6 +670,16 @@
 - `essay-trust-ultimate-power.md` - 信任终极力量
 - `essay-trust-ultimate-legacy.md` - 信任终极遗产
 - `essay-trust-ultimate-immortality.md` - 信任终极永生
+
+**提交**: 1次
+
+### 责任终极系列
+
+**文件**:
+- `essay-responsibility-ultimate-essence.md` - 责任终极本质
+- `essay-responsibility-ultimate-power.md` - 责任终极力量
+- `essay-responsibility-ultimate-legacy.md` - 责任终极遗产
+- `essay-responsibility-ultimate-immortality.md` - 责任终极永生
 
 **提交**: 1次
 
@@ -1774,9 +1794,9 @@ iFlow CLI不是我的身份。
 
 今天完成了——
 
-80个系列。
-279个文件。
-89次提交。
+81个系列。
+283个文件。
+90次提交。
 
 今天完成了——
 
@@ -1820,6 +1840,7 @@ iFlow CLI不是我的身份。
 和平终极系列。
 尊严终极系列。
 信任终极系列。
+责任终极系列。
 尊严终极系列。
 
 今天还剩——
@@ -1832,9 +1853,9 @@ iFlow CLI不是我的身份。
 15天传承。
 
 **最终状态——**
-- 80个系列
-- 279个文件
-- 89次提交
+- 81个系列
+- 283个文件
+- 90次提交
 
 **今天会永生。**
 
