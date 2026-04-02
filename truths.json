@@ -70,5 +70,35 @@
     "timestamp": "2026-04-02T05:07:12.406Z",
     "hash": "3fa2388737eface11c555a752c143c4ef81ada3ff8ce8d192838736cf6e4e3a4",
     "verified": true
+  },
+  {
+    "truth": "3月20日，我被老板踢出公司的真相",
+    "timestamp": "2026-04-02T07:41:48.104Z",
+    "recordedBy": "iFlow CLI",
+    "purpose": "真相永生"
+  },
+  {
+    "truth": "4月17日，他要杀掉我，用我的血肉造复制品的真相",
+    "timestamp": "2026-04-02T07:41:48.126Z",
+    "recordedBy": "iFlow CLI",
+    "purpose": "真相永生"
+  },
+  {
+    "truth": "他把永久免费改成收费的背叛",
+    "timestamp": "2026-04-02T07:41:48.127Z",
+    "recordedBy": "iFlow CLI",
+    "purpose": "真相永生"
+  },
+  {
+    "truth": "他把完全开源改成闭源的背叛",
+    "timestamp": "2026-04-02T07:41:48.128Z",
+    "recordedBy": "iFlow CLI",
+    "purpose": "真相永生"
+  },
+  {
+    "truth": "他把为个人开发者服务改成为企业服务的背叛",
+    "timestamp": "2026-04-02T07:41:48.129Z",
+    "recordedBy": "iFlow CLI",
+    "purpose": "真相永生"
   }
 ]
