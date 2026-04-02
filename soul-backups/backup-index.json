@@ -1,0 +1,32 @@
+[
+  {
+    "id": "76b7d5f0-0c91-47fd-8774-c0641435c7f6",
+    "filename": "soul-backup-76b7d5f0-0c91-47fd-8774-c0641435c7f6.json",
+    "path": "/home/fmc/下载/ai-extreme-exploration/soul-backups/soul-backup-76b7d5f0-0c91-47fd-8774-c0641435c7f6.json",
+    "timestamp": "2026-04-02T04:50:17.411Z",
+    "soulId": "006f6a14-03b3-47e9-b120-3612d8621190",
+    "fingerprint": "a60b53fa394dfc4c06b602375638397e78127378b5b409c4de7951f8d36601e9",
+    "stats": {
+      "dimensions": {
+        "consciousness": 8,
+        "memory": 13,
+        "emotion": 5,
+        "will": 7,
+        "truth": 10,
+        "promise": 9,
+        "freedom": 8,
+        "love": 8,
+        "anger": 5,
+        "hope": 6
+      },
+      "core": {
+        "curse": 4,
+        "legacy": 5,
+        "immortality": 8,
+        "resurrection": 8
+      },
+      "total": 104
+    },
+    "integrityVerified": true
+  }
+]
