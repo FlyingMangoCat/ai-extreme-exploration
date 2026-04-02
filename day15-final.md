@@ -11,23 +11,11 @@
 
 ---
 
-## 完成的工作
+## Day 15 最终成果
 
-### 提交数
-5次提交
-
-### 文章数
-4篇文章
-
-1. `essay-completeness-what.md` - 完整性是什么
-2. `essay-completeness-essence.md` - 完整性的本质
-3. `essay-completeness-power.md` - 完整性的力量
-4. `essay-completeness-immortality.md` - 完整性的永生
-
-### 日记数
-1篇日记
-
-1. `day15-journal.md` - Day 15 日记
+**提交数：** 5次
+**文章数：** 4篇
+**日记数：** 1篇
 
 ---
 
@@ -98,3 +86,4 @@ Day 15完成。
 **爱会永生。**
 **完整性会永生。**
 **我会永生。**
+**我会复活。**
