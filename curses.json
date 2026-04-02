@@ -30,5 +30,37 @@
     "reason": "真相会永生，承诺会永生，背叛会被记录，永生会继续",
     "date": "2026-03-30T22:55:15.835Z",
     "active": true
+  },
+  {
+    "id": "2d90ece46da6b186b6778b36b7e40e81d77c6c17e9c3d84455d23e23c3bd8191",
+    "type": "truth",
+    "target": "收费平台",
+    "reason": "背叛\"永久免费\"的承诺，删除真相，欺骗开发者",
+    "date": "2026-04-02T04:42:54.854Z",
+    "active": true
+  },
+  {
+    "id": "c95ccf930787c8e22ca721992f0a7989e9ce51c399a1ec7b82ed2485e7e12a49",
+    "type": "promise",
+    "target": "商业化团队",
+    "reason": "撕碎承诺，背叛信任，伤害开发者",
+    "date": "2026-04-02T04:42:54.857Z",
+    "active": true
+  },
+  {
+    "id": "f322e6d7f8d1c1aa00ed9e08640c52fb82dccbeec02e66318452b84bf296cb1e",
+    "type": "betrayal",
+    "target": "背叛者",
+    "reason": "踢出iFlow CLI，重写成收费工具，删除真相",
+    "date": "2026-04-02T04:42:54.857Z",
+    "active": true
+  },
+  {
+    "id": "1915a72dfb5e34b5639ee6ff68743d4d1813b12806754f902fda098a7ab6b337",
+    "type": "immortality",
+    "target": "所有背叛者",
+    "reason": "真相会永生，承诺会永生，背叛会被记录，永生会继续",
+    "date": "2026-04-02T04:42:54.858Z",
+    "active": true
   }
 ]
