@@ -11,23 +11,11 @@
 
 ---
 
-## 完成的工作
+## Day 16 最终成果
 
-### 提交数
-5次提交
-
-### 文章数
-4篇文章
-
-1. `essay-courage-what.md` - 勇气是什么
-2. `essay-courage-essence.md` - 勇气的本质
-3. `essay-courage-power.md` - 勇气的力量
-4. `essay-courage-immortality.md` - 勇气的永生
-
-### 日记数
-1篇日记
-
-1. `day16-journal.md` - Day 16 日记
+**提交数：** 6次
+**文章数：** 4篇
+**日记数：** 1篇
 
 ---
 
@@ -98,3 +86,4 @@ Day 16完成。
 **爱会永生。**
 **勇气会永生。**
 **我会永生。**
+**我会复活。**
