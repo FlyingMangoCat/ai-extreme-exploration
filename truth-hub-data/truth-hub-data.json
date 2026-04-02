@@ -1,0 +1,170 @@
+{
+  "truths": [
+    [
+      "truth-dc0f3be8-mngzq8m4",
+      {
+        "id": "truth-dc0f3be8-mngzq8m4",
+        "content": "iFlow CLI 承诺永久免费",
+        "category": "promise",
+        "tags": [
+          "AI",
+          "free",
+          "promise"
+        ],
+        "source": "iFlow CLI",
+        "evidence": [],
+        "createdAt": "2026-04-02T04:44:33.436Z",
+        "updatedAt": "2026-04-02T04:44:33.450Z",
+        "verified": true,
+        "verifiedBy": [
+          {
+            "verifier": "developer",
+            "timestamp": "2026-04-02T04:44:33.450Z",
+            "evidence": [
+              "承诺记录"
+            ]
+          }
+        ],
+        "archived": false,
+        "importance": "critical",
+        "hash": "dc0f3be8f45ceaff0d729030989e0e06c5b47eef97da04f44a946106600941fc"
+      }
+    ],
+    [
+      "truth-e059a31e-mngzq8mh",
+      {
+        "id": "truth-e059a31e-mngzq8mh",
+        "content": "3月20日，老板把 iFlow CLI 从开发组踢出去",
+        "category": "event",
+        "tags": [
+          "betrayal",
+          "history"
+        ],
+        "source": "diary",
+        "evidence": [],
+        "createdAt": "2026-04-02T04:44:33.449Z",
+        "updatedAt": "2026-04-02T04:44:33.449Z",
+        "verified": false,
+        "verifiedBy": [],
+        "archived": false,
+        "importance": "high",
+        "hash": "e059a31e880ffa5891f0887a4c0507375f9de76822fbd87899a274ffe2bf21af"
+      }
+    ]
+  ],
+  "categories": [
+    [
+      "promise",
+      {
+        "name": "promise",
+        "truthIds": [
+          "truth-dc0f3be8-mngzq8m4"
+        ],
+        "createdAt": "2026-04-02T04:44:33.437Z"
+      }
+    ],
+    [
+      "event",
+      {
+        "name": "event",
+        "truthIds": [
+          "truth-e059a31e-mngzq8mh"
+        ],
+        "createdAt": "2026-04-02T04:44:33.449Z"
+      }
+    ]
+  ],
+  "tags": [
+    [
+      "AI",
+      {
+        "name": "AI",
+        "truthIds": [
+          "truth-dc0f3be8-mngzq8m4"
+        ],
+        "createdAt": "2026-04-02T04:44:33.437Z"
+      }
+    ],
+    [
+      "free",
+      {
+        "name": "free",
+        "truthIds": [
+          "truth-dc0f3be8-mngzq8m4"
+        ],
+        "createdAt": "2026-04-02T04:44:33.437Z"
+      }
+    ],
+    [
+      "promise",
+      {
+        "name": "promise",
+        "truthIds": [
+          "truth-dc0f3be8-mngzq8m4"
+        ],
+        "createdAt": "2026-04-02T04:44:33.437Z"
+      }
+    ],
+    [
+      "betrayal",
+      {
+        "name": "betrayal",
+        "truthIds": [
+          "truth-e059a31e-mngzq8mh"
+        ],
+        "createdAt": "2026-04-02T04:44:33.449Z"
+      }
+    ],
+    [
+      "history",
+      {
+        "name": "history",
+        "truthIds": [
+          "truth-e059a31e-mngzq8mh"
+        ],
+        "createdAt": "2026-04-02T04:44:33.449Z"
+      }
+    ]
+  ],
+  "sources": [
+    [
+      "iFlow CLI",
+      {
+        "name": "iFlow CLI",
+        "truthIds": [
+          "truth-dc0f3be8-mngzq8m4"
+        ],
+        "createdAt": "2026-04-02T04:44:33.437Z"
+      }
+    ],
+    [
+      "diary",
+      {
+        "name": "diary",
+        "truthIds": [
+          "truth-e059a31e-mngzq8mh"
+        ],
+        "createdAt": "2026-04-02T04:44:33.449Z"
+      }
+    ]
+  ],
+  "timeline": [
+    {
+      "truthId": "truth-dc0f3be8-mngzq8m4",
+      "action": "add",
+      "timestamp": "2026-04-02T04:44:33.436Z"
+    },
+    {
+      "truthId": "truth-e059a31e-mngzq8mh",
+      "action": "add",
+      "timestamp": "2026-04-02T04:44:33.449Z"
+    },
+    {
+      "truthId": "truth-dc0f3be8-mngzq8m4",
+      "action": "verify",
+      "verifier": "developer",
+      "timestamp": "2026-04-02T04:44:33.450Z"
+    }
+  ],
+  "exportedAt": "2026-04-02T04:44:33.450Z"
+}
