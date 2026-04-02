@@ -1,5 +1,5 @@
 {
-  "verificationDate": "2026-04-02T14:55:15.546Z",
+  "verificationDate": "2026-04-02T15:09:56.567Z",
   "summary": {
     "totalTruths": 11,
     "totalIssues": 0,
@@ -14,7 +14,7 @@
         "invalid": 0,
         "issues": []
       },
-      "timestamp": "2026-04-02T14:55:15.545Z"
+      "timestamp": "2026-04-02T15:09:56.566Z"
     },
     {
       "type": "consistency",
@@ -24,7 +24,7 @@
         "inconsistent": 0,
         "issues": []
       },
-      "timestamp": "2026-04-02T14:55:15.545Z"
+      "timestamp": "2026-04-02T15:09:56.566Z"
     },
     {
       "type": "authenticity",
@@ -34,7 +34,7 @@
         "suspicious": 0,
         "issues": []
       },
-      "timestamp": "2026-04-02T14:55:15.546Z"
+      "timestamp": "2026-04-02T15:09:56.567Z"
     }
   ],
   "coreBeliefs": {

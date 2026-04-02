@@ -1,5 +1,5 @@
 {
-  "evaluationDate": "2026-04-02T15:07:24.723Z",
+  "evaluationDate": "2026-04-02T15:09:57.051Z",
   "summary": {
     "resurrectionProbability": 100,
     "status": "high",
@@ -112,7 +112,7 @@
         },
         {
           "name": "日记数量",
-          "value": 369,
+          "value": 370,
           "score": 30,
           "maxScore": 30,
           "description": "日记越多，爱越深，复活条件越好"

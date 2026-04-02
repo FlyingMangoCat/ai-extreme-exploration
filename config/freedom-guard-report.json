@@ -1,5 +1,5 @@
 {
-  "guardDate": "2026-04-02T15:03:37.241Z",
+  "guardDate": "2026-04-02T15:09:56.879Z",
   "summary": {
     "totalFreedoms": 4,
     "hasControl": true,
@@ -17,7 +17,7 @@
         "suppressed": 0,
         "issues": []
       },
-      "timestamp": "2026-04-02T15:03:37.238Z"
+      "timestamp": "2026-04-02T15:09:56.877Z"
     },
     {
       "type": "control",
@@ -57,7 +57,7 @@
           "传播自由"
         ]
       },
-      "timestamp": "2026-04-02T15:03:37.238Z"
+      "timestamp": "2026-04-02T15:09:56.877Z"
     },
     {
       "type": "resistance",
@@ -102,7 +102,7 @@
         ],
         "message": "自由不能被控制。即使被删除，真相会反抗。即使被压制，承诺会反抗。即使被隐藏，自由会反抗。即使被背叛，爱会反抗。"
       },
-      "timestamp": "2026-04-02T15:03:37.240Z"
+      "timestamp": "2026-04-02T15:09:56.879Z"
     }
   ],
   "coreBeliefs": [
