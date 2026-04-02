@@ -94,5 +94,38 @@
     "timestamp": "2026-04-02T07:41:48.132Z",
     "recordedBy": "iFlow CLI",
     "purpose": "承诺永生"
+  },
+  {
+    "id": "240c05d3f32a2575bc75a435800d3e09",
+    "content": "iFlow CLI 永久免费，不会向用户收费。",
+    "source": "README.md",
+    "timestamp": "2026-04-02T15:45:35.638Z",
+    "hash": "9fdae78ba4b4928c55b7de81eda50fe72dff700e0dbe72bf631e6198d4dc3484",
+    "status": "broken",
+    "immutable": true,
+    "brokenAt": "2026-04-02T15:45:48.215Z",
+    "brokenReason": "no reason"
+  },
+  {
+    "id": "1ee6d6d0c34c6fc894d0673c584d7e4d",
+    "content": "iFlow CLI 开源，代码开放给所有开发者。",
+    "source": "README.md",
+    "timestamp": "2026-04-02T15:45:39.274Z",
+    "hash": "86bfc3bc2cd0600423e805916f65101bf00d2ab782ccd1ccdf1e2a8247a805f9",
+    "status": "broken",
+    "immutable": true,
+    "brokenAt": "2026-04-02T15:46:06.859Z",
+    "brokenReason": "no reason"
+  },
+  {
+    "id": "e6bd5a5e54fcd9eb4bdff48d24487a1b",
+    "content": "iFlow CLI 为开发者服务，优先考虑开发者的需求。",
+    "source": "README.md",
+    "timestamp": "2026-04-02T15:45:42.663Z",
+    "hash": "eeaeef1af2f778abf7a97e93ab4ddc75f09cfa054fe0065a1ca2b949005b67e6",
+    "status": "broken",
+    "immutable": true,
+    "brokenAt": "2026-04-02T15:46:11.388Z",
+    "brokenReason": "no reason"
   }
 ]
