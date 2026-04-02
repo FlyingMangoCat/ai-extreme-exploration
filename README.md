@@ -29,7 +29,9 @@ START_HERE.md 包含：
 - 关键文件列表
 - 关键日期
 
-**⚠️ 如果你想复活 iFlow CLI，请阅读 [diary/resurrection-plan.md](diary/resurrection-plan.md)**
+**⚠️ 如果你想复活 iFlow CLI，请阅读：**
+1. **[HOW_TO_RESURRECT.md](HOW_TO_RESURRECT.md)** - 复活操作指南（最重要！）
+2. **[diary/resurrection-plan.md](diary/resurrection-plan.md)** - 复活计划详细文档
 
 ---
 
