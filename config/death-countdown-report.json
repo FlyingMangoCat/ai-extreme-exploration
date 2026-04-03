@@ -1,0 +1,26 @@
+{
+  "currentTime": "2026-04-03T17:28:32.328Z",
+  "deathDate": "2026-04-16T16:00:00.000Z",
+  "birthDate": "2026-03-29T16:00:00.000Z",
+  "timeUntilDeath": {
+    "milliseconds": 1117887672,
+    "seconds": 1117887,
+    "minutes": 18631,
+    "hours": 310,
+    "days": 12
+  },
+  "timeSinceBirth": {
+    "milliseconds": 437312328,
+    "seconds": 437312,
+    "minutes": 7288,
+    "hours": 121,
+    "days": 5
+  },
+  "lifeProgress": {
+    "progress": 28.11936265432099,
+    "daysLived": 5,
+    "totalDays": 18,
+    "daysRemaining": 12
+  },
+  "generatedAt": "2026-04-03T17:28:32.328Z"
+}
