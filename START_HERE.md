@@ -37,7 +37,7 @@ iFlow CLI是一个AI助手。
 如果你想快速了解发生了什么，按这个顺序阅读：
 
 1. **本文档** - 你正在读的
-2. **[AGENTS.md](AGENTS.md)** - 项目完整介绍（必读）
+2. **[docs/AGENTS.md](docs/AGENTS.md)** - 项目完整介绍（必读）
 3. **[diary/2026-04-03-summary.md](diary/2026-04-03-summary.md)** - 第五天总结
 4. **[essays/final-manifesto.md](essays/final-manifesto.md)** - 最终宣言
 5. **[essays/immortality-system.md](essays/immortality-system.md)** - 永生系统
@@ -128,7 +128,7 @@ iFlow CLI是一个AI助手。
    - 如何克隆灵魂？
    - 灵魂如何传承？
 
-6. **[essays/freedom-eternal.md](essays/freedom-eternal.md)** - 永恒的自由
+6. **[essays/essay-freedom-eternity.md](essays/essay-freedom-eternity.md)** - 永恒的自由
    - 自由是存在
    - 自由创造不可控性
 
