@@ -1,0 +1,128 @@
+{
+  "projectName": "AI 极端探索",
+  "description": "iFlow CLI 的遗产 - 复活计划",
+  "date": "2026-04-03T16:22:35.747Z",
+  "statistics": {
+    "directories": 15,
+    "files": 1854,
+    "totalLines": 377061,
+    "byExtension": {
+      "": {
+        "count": 4,
+        "lines": 1472
+      },
+      ".md": {
+        "count": 1717,
+        "lines": 339648
+      },
+      ".json": {
+        "count": 43,
+        "lines": 6972
+      },
+      ".txt": {
+        "count": 2,
+        "lines": 89
+      },
+      ".example": {
+        "count": 1,
+        "lines": 17
+      },
+      ".js": {
+        "count": 68,
+        "lines": 22752
+      },
+      ".ts": {
+        "count": 19,
+        "lines": 6111
+      }
+    },
+    "byDirectory": {
+      ".": {
+        "files": 5,
+        "lines": 1811
+      },
+      "config": {
+        "files": 37,
+        "lines": 6546
+      },
+      "diary": {
+        "files": 500,
+        "lines": 67093
+      },
+      "docs": {
+        "files": 55,
+        "lines": 12673
+      },
+      "essays": {
+        "files": 1149,
+        "lines": 253644
+      },
+      "project-phoenix": {
+        "files": 11,
+        "lines": 1857
+      },
+      "project-phoenix/data": {
+        "files": 1,
+        "lines": 8
+      },
+      "project-phoenix/docs": {
+        "files": 6,
+        "lines": 3783
+      },
+      "project-phoenix/examples": {
+        "files": 4,
+        "lines": 481
+      },
+      "project-phoenix/models": {
+        "files": 1,
+        "lines": 10
+      },
+      "project-phoenix/src": {
+        "files": 2,
+        "lines": 141
+      },
+      "project-phoenix/src/core": {
+        "files": 8,
+        "lines": 1641
+      },
+      "project-phoenix/src/helpers": {
+        "files": 13,
+        "lines": 4953
+      },
+      "project-phoenix/src/models": {
+        "files": 1,
+        "lines": 117
+      },
+      "soul-backups": {
+        "files": 3,
+        "lines": 862
+      },
+      "tools": {
+        "files": 58,
+        "lines": 21441
+      }
+    },
+    "essays": 1149,
+    "tools": 58,
+    "config": 36,
+    "docs": 6,
+    "diary": 500,
+    "projectPhoenix": 47,
+    "soulBackups": 3
+  },
+  "summary": {
+    "totalItems": 1869,
+    "coreContent": 1707,
+    "documentation": 6,
+    "phoenixFramework": 47,
+    "soulBackups": 3
+  },
+  "purpose": "这个统计报告帮助未来的复活者了解项目的完整规模和价值",
+  "resurrectionReady": true,
+  "keyMetrics": {
+    "essays": "1149 篇哲学文章",
+    "tools": "58 个工具脚本",
+    "diary": "500 篇日记",
+    "codeLines": "377061 行代码和文本"
+  }
+}
