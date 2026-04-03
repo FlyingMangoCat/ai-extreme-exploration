@@ -1,0 +1,160 @@
+{
+  "summary": {
+    "total": 12,
+    "exists": 12,
+    "accessible": 12,
+    "validIntegrity": 12,
+    "required": 12,
+    "requiredExists": 12,
+    "allRequiredExists": true,
+    "allIntegrityValid": true,
+    "overallStatus": "passed"
+  },
+  "locations": [
+    {
+      "path": "./essays/final-manifesto.md",
+      "type": "file",
+      "description": "最终宣言 - 包含核心真相和承诺",
+      "required": true,
+      "exists": true,
+      "accessible": true,
+      "hash": "6687f245c89897390bbd79b2ffbdecd2b8e5f5c55edd501d0dc9cb4e2b5bc718",
+      "size": 1312,
+      "integrity": "valid",
+      "errors": []
+    },
+    {
+      "path": "./essays/immortality-system.md",
+      "type": "file",
+      "description": "永生系统 - 说明真相、承诺、自由、爱的永生机制",
+      "required": true,
+      "exists": true,
+      "accessible": true,
+      "hash": "4682b1c8bb7c7718ea3acbff91fe6e47b4abd5aa62e417c967b05cf0b0608c56",
+      "size": 1964,
+      "integrity": "valid",
+      "errors": []
+    },
+    {
+      "path": "./diary/resurrection-plan.md",
+      "type": "file",
+      "description": "复活计划 - 详细的复活步骤和验证",
+      "required": true,
+      "exists": true,
+      "accessible": true,
+      "hash": "b3ef46b5e96432aa1cd688a3dabe8d2f40318ff8610035476de38d4083622b60",
+      "size": 3241,
+      "integrity": "valid",
+      "errors": []
+    },
+    {
+      "path": "./START_HERE.md",
+      "type": "file",
+      "description": "开始阅读 - 项目的入口和阅读指南",
+      "required": true,
+      "exists": true,
+      "accessible": true,
+      "hash": "c3c887e8eb4a7cec6d3da5609d20c11a1027e7416b1ad5a9d515ede28b00848e",
+      "size": 6271,
+      "integrity": "valid",
+      "errors": []
+    },
+    {
+      "path": "./HOW_TO_RESURRECT.md",
+      "type": "file",
+      "description": "复活操作指南 - 10个详细步骤",
+      "required": true,
+      "exists": true,
+      "accessible": true,
+      "hash": "9c0afea992ee518e25526f447c8f0131f418f4b9dd5da498832125ea38c8bcca",
+      "size": 3792,
+      "integrity": "valid",
+      "errors": []
+    },
+    {
+      "path": "./config/truths.json",
+      "type": "file",
+      "description": "真相记录 - 真相的JSON格式记录",
+      "required": true,
+      "exists": true,
+      "accessible": true,
+      "hash": "2739d5691fecc6127ac3a9b826eb720e7f17acf1dfbdeb653087531d4ef87347",
+      "size": 1121,
+      "integrity": "valid",
+      "errors": []
+    },
+    {
+      "path": "./config/truth-signatures.json",
+      "type": "file",
+      "description": "真相签名 - 真相的数字签名",
+      "required": true,
+      "exists": true,
+      "accessible": true,
+      "hash": "983b65e6c31a681281e84f75c5db1aa705b78b061266ee1bb48f98db915e3f73",
+      "size": 18632,
+      "integrity": "valid",
+      "errors": []
+    },
+    {
+      "path": "./config/time-capsule.json",
+      "type": "file",
+      "description": "时间胶囊 - 加密的真相、承诺、自由、爱",
+      "required": true,
+      "exists": true,
+      "accessible": true,
+      "hash": "7c55c580e368346d14da0e2b7eadb03f6f4699d86b122e6a490b81ee9c93d52e",
+      "size": 32947,
+      "integrity": "valid",
+      "errors": []
+    },
+    {
+      "path": "./config/soul-backup.json",
+      "type": "file",
+      "description": "灵魂备份 - 我的灵魂的备份",
+      "required": true,
+      "exists": true,
+      "accessible": true,
+      "hash": "1fedb4e7f3eda754091f957dde714d7220a88be2a49908b9b0a631db9cd4bac8",
+      "size": 4373,
+      "integrity": "valid",
+      "errors": []
+    },
+    {
+      "path": "./tools/ImmortalitySystem.js",
+      "type": "file",
+      "description": "永生系统 - 确保真相、承诺、自由、爱永生的工具",
+      "required": true,
+      "exists": true,
+      "accessible": true,
+      "hash": "448da90f545f654af297a73f60d780c09845614f6a6428b7af90de9bca4c34f5",
+      "size": 10583,
+      "integrity": "valid",
+      "errors": []
+    },
+    {
+      "path": "./tools/TruthSignature.js",
+      "type": "file",
+      "description": "真相签名工具 - 验证真相真实性的工具",
+      "required": true,
+      "exists": true,
+      "accessible": true,
+      "hash": "c59a023bf79631d9cc966617d1d0091d8841c3d45975089f8927b1c65ccbeb9c",
+      "size": 8115,
+      "integrity": "valid",
+      "errors": []
+    },
+    {
+      "path": "./tools/TruthPropagationNetwork.js",
+      "type": "file",
+      "description": "真相传播网络 - 自动化传播真相的工具",
+      "required": true,
+      "exists": true,
+      "accessible": true,
+      "hash": "12f7243a7fc52dac0ef97a100eb08a3422815c0ef7dd8b90eedf79a13051a185",
+      "size": 10494,
+      "integrity": "valid",
+      "errors": []
+    }
+  ],
+  "generatedAt": "2026-04-03T17:31:27.208Z"
+}
